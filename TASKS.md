@@ -42,3 +42,6 @@
 - [x] Add manual browser token accounting and test limits. Verify draft version checks locally and prepare isolated static site files.
 - [ ] Verify budget persistence and accessibility in both browser layouts. Assess concurrent updates before shared use.
 - [ ] Fetch live history, review branch contents and verify hosted workflows. Resolve Next audit and desktop build before public service or installer claims.
+
+- [x] Show proposed six-month hosting costs and test the four credit pack estimates on the static showcase.
+- [ ] Obtain hosting quotes, measure beta capacity, verify payment margins and review consent before enabling contributions or sales.

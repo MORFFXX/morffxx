@@ -113,3 +113,9 @@ Start with a reviewed source release and CLI setup. The tag workflow drafts note
 Keep local rendering, full resolution, repeatable seeds and portable files open. Sell convenience through optional hosted batches, team queues, versioned preset libraries and opt-in AI matching. Pilot with three downloadable projects showing paired keyframes for AI creators, a repeatable CLI render for developers and a beat-timed transition for motion artists. Measure first successful export and voluntary upgrade interest before setting prices.
 
 A paid wallet needs authenticated server records per account, idempotent credit grants and job reservations, provider usage reconciliation, failure refunds, a price preview and an explicit spending cap. Distinguish provider tokens from purchased credits. Warn at 20% and 5%, block unfunded paid jobs and keep offline rendering available. Never trust browser storage for entitlements.
+
+## Funding model for validation
+
+The static page proposes USD 3,000 for six months at $500 per month. This assumes a small capped beta, not unlimited rendering. Obtain quotes and benchmark cost per analysis, CPU/GPU minute, retained GB and delivered GB before accepting money. Keep sponsorship funds separate from prepaid balances. At one cent of provider usage per credit, a 1,000-credit pack would cost $10.50 before tax. The $0.50 fee is gross revenue. Model processing fees, refunds and support before deciding whether small packs are viable.
+
+Plan one authenticated quote and reservation flow for Studio and scripts. Return the model, version, estimated provider usage, maximum credits, balance and quote expiry. Require an explicit limit and idempotency key to start. Store approved masks as versioned, consented project assets. Make custom node inputs declarative and bounded. Do not upload images by default. No billing endpoint or AI node ships with the estimate.
