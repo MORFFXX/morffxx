@@ -11,3 +11,9 @@ Before tagging, update `CHANGELOG.md`, versions, migration fixtures and document
 After the repository is connected and branch protections are active, push a reviewed `vX.Y.Z` tag only after all release gates pass. `.github/workflows/release.yml` reruns `npm run check`, checks root/SDK/Core version equality and prepares a draft release with generated notes in a separate write job. It does not publish npm or crates.io packages, build signed desktop installers, deploy websites, or push changes. Those require separate workflows and explicit release approval.
 
 `.github/workflows/weekly-maintenance.yml` runs dependency audits weekly and on manual dispatch. Review audit findings rather than applying automated upgrades blindly. The Rust job installs cargo-audit and scans the root lock independently of npm audit. Desktop remains outside that lock. Network access is required. Hosted runs are pending.
+
+## Candidate controls
+
+The release workflow compares the tagged commit with the fetched main tip, validates versions, audits npm and the root Cargo lock, then reuses the full verification workflow including isolated SDK smoke. The draft job checks the remote tag and main against the event SHA again. Only the draft job requests write access. No workflow publishes a live release or deploys a site.
+
+Before approving a draft, record the exact commit, hosted run URLs, browser and Desktop acceptance for supported builds, known unsupported environments, security review, package inventory, signed artifact checksums and rollback target. Recheck after changes. Withhold publication if any required evidence is missing. The root Rust audit excludes the separate Desktop dependency tree. A local check cannot enforce repository permissions or prevent manual publication by a privileged account.

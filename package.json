@@ -13,7 +13,7 @@
     "typecheck": "tsc",
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
     "cli": "node apps/cli/main.ts",
-    "format": "prettier --write apps/studio/app packages/sdk/*.ts apps/cli/*.ts tests/*.ts",
+    "format": "prettier --write \"apps/studio/app/**/*.{ts,tsx,css}\" \"apps/site/*.html\" \"packages/sdk/*.ts\" \"apps/cli/*.ts\" \"tests/*.{ts,mjs}\" \"scripts/*.mjs\"",
     "lint": "tsc --noUnusedLocals",
     "test:visual": "node tests/visual.ts",
     "test:integration": "node tests/integration.ts",
@@ -30,7 +30,9 @@
     "smoke": "node scripts/smoke.mjs",
     "watch:source": "node scripts/watch.mjs",
     "test:parity": "node tests/parity.ts",
-    "test:core": "cargo fmt --check && cargo check --locked && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings"
+    "test:core": "cargo fmt --check && cargo check --locked && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings",
+    "format:check": "prettier --check \"apps/studio/app/**/*.{ts,tsx,css}\" \"apps/site/*.html\" \"packages/sdk/*.ts\" \"apps/cli/*.ts\" \"tests/*.{ts,mjs}\" \"scripts/*.mjs\"",
+    "version:check": "node scripts/version.mjs"
   },
   "dependencies": {
     "@morffxx/sdk": "0.1.0",

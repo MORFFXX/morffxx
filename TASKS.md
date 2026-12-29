@@ -45,3 +45,6 @@
 
 - [x] Show proposed six-month hosting costs and test the four credit pack estimates on the static showcase.
 - [ ] Obtain hosting quotes, measure beta capacity, verify payment margins and review consent before enabling contributions or sales.
+
+- [x] Add formatting, version and headless smoke to the local check. Reuse verification for draft candidates and test the local main push guard.
+- [ ] Confirm GitHub Actions on the review branch, configure main and tag rules and prove a failing PR cannot merge. Verify release audits online.

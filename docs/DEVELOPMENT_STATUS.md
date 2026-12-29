@@ -45,3 +45,7 @@ Checkpoint 2026-12-29T07-51-18-127Z_0379d6b2 passed doctor, typecheck, lint, 35 
 The original folder contains a nested Git clone with cached main ce19c0e. The SSH origin is configured. GitHub and npm DNS failed. Studio startup returned EPERM on loopback, playwright-core was unavailable and offline Desktop resolution lacks base64. The browser budget passed arithmetic tests and appears in compiled HTML. Interactive persistence, hosted Actions, GPU, MCP, WASM, commercial billing and production hosting remain unverified. Earlier counts are historical.
 
 The static showcase now presents a proposed $3,000 hosting target and four interactive pack estimates. The site test executes the inline calculator with simulated controls and checks the budget math. No vendor quote, live funding progress, payment handling or AI execution is implied.
+
+## December 29 · repository controls
+
+The nested Git clone now resolves its own SDK from a local copy of existing dependencies. Its typecheck and CLI/SDK H.264 smoke passed. Local tests cover rejected version labels and direct main pushes. Workflows parsed as YAML. GitHub DNS remained unavailable, so branch protections, remote history, hosted CI, release audits and draft creation are unverified. No deployment or live release occurred.

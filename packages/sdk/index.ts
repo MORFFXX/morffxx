@@ -40,15 +40,22 @@ export const definitions = effects.map((type) => ({
   category: type === "Group" ? "Group" : "Motion",
   description: labels[type][1],
   purpose: labels[type][1],
-  formula: ({
-    Bloom: "golden-angle attractor blended by strength * sin(pi * localProgress)",
-    Spiral: "four-arm polar attractor blended by strength * sin(pi * localProgress)",
-    Vortex: "radius-decaying rotation blended by strength * sin(pi * localProgress)",
-    Wave: "cross-coupled sinusoidal displacement blended by strength * sin(pi * localProgress)",
-    Scatter: "seeded coordinate displacement blended by strength * sin(pi * localProgress)",
-    Whirlpool: "compact smooth radial pull and twist blended by strength * sin(pi * localProgress)",
-    Group: "multiplies descendant strength and rate",
-  } satisfies Record<(typeof effects)[number], string>)[type],
+  formula: (
+    {
+      Bloom:
+        "golden-angle attractor blended by strength * sin(pi * localProgress)",
+      Spiral:
+        "four-arm polar attractor blended by strength * sin(pi * localProgress)",
+      Vortex:
+        "radius-decaying rotation blended by strength * sin(pi * localProgress)",
+      Wave: "cross-coupled sinusoidal displacement blended by strength * sin(pi * localProgress)",
+      Scatter:
+        "seeded coordinate displacement blended by strength * sin(pi * localProgress)",
+      Whirlpool:
+        "compact smooth radial pull and twist blended by strength * sin(pi * localProgress)",
+      Group: "multiplies descendant strength and rate",
+    } satisfies Record<(typeof effects)[number], string>
+  )[type],
   sockets: { inputs: ["Position", "Progress"], outputs: ["Position"] },
   backends: ["typescript-cpu"],
   cost: type === "Group" ? "constant per descendant" : "constant per pixel",

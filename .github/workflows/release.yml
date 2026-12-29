@@ -6,30 +6,42 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  candidate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: node scripts/version.mjs "$GITHUB_REF_NAME"
-      - run: npm ci
-      - run: npm run check
+      - name: Require the tagged commit to match the current main tip
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/main)"
+          node scripts/version.mjs "$GITHUB_REF_NAME"
+      - run: npm audit
+      - run: cargo install cargo-audit --locked
+      - run: cargo audit --file Cargo.lock
+  verify:
+    needs: candidate
+    uses: ./.github/workflows/test.yml
   draft:
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - run: gh --version
-      - name: Prepare release notes for review
+      - name: Check tag and main again before drafting
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+        run: |
+          set -eu
+          main=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          test "$main" = "$GITHUB_SHA"
+          test "$tag" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes

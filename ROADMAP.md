@@ -21,3 +21,5 @@ Release engineering includes a deliberate goal to make morffxx discoverable on a
 The v1 Rust fixture now covers all five assignment arrays. Measure time and peak memory before any backend switch. Evaluate line-guided matching on unequal regions and perceptual color error before adding controls. Keep paid service usage independent of local rendering. See docs/LAUNCH.md.
 
 The showcase now previews funding and credit costs. Gate hosted AI on measured capacity, reviewed pricing and an authenticated usage ledger. Require portable masks and Core parity before offering custom AI-guided nodes.
+
+Release qualification now includes reusable CI, local pre-push checks and draft-only tag automation. Hosted enforcement, independent acceptance and signed installers remain open.

@@ -22,6 +22,8 @@ console.log("Testing checkpoint", id);
 const npm = process.env.npm_execpath;
 if (!npm) throw Error("Use npm run check");
 for (const name of [
+  "version:check",
+  "format:check",
   "doctor",
   "typecheck",
   "lint",
@@ -30,6 +32,7 @@ for (const name of [
   "test:parity",
   "test:integration",
   "test:visual",
+  "smoke",
   "build",
 ]) {
   const result = spawnSync(process.execPath, [npm, "run", name], {

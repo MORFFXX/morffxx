@@ -83,3 +83,9 @@ The prior development session verified 31 JavaScript tests, two dependency-free 
 ## Nested clone handoff
 
 The SSH clone was found inside the working folder at morffxx/. Its cached main was a single Apache license commit ce19c0e. The parent license differs by one leading blank line, so preserve the clone license. GitHub DNS prevented live history verification. Use [the terminal handoff](LAUNCH.md) from the clone. No second initialization or remote configuration is needed.
+
+## Server enforcement checklist
+
+After the first review branch runs verification, configure an active main ruleset under Settings → Rules. Require pull requests, one independent approval, stale review dismissal, resolved conversations, an up-to-date branch and passing GitHub Actions checks named checks and headless. Block deletion and force pushes. Review bypass permissions. A sole maintainer needs another reviewer to satisfy this approval policy.
+
+Protect v* tags separately. Restrict creation to release maintainers and prevent updates and deletion. Limit release permissions and require the evidence in RELEASE_PROCESS.md. Check enforcement with a disposable failing PR before treating it as active. Workflow files and local hooks alone cannot enable these server settings.
