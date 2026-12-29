@@ -1,0 +1,58 @@
+{
+  "name": "morffxx",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "next dev apps/studio --webpack -H 127.0.0.1",
+    "build": "next build apps/studio --webpack",
+    "typecheck": "tsc",
+    "test": "node --test tests/*.test.ts tests/*.test.mjs",
+    "cli": "node apps/cli/main.ts",
+    "format": "prettier --write \"apps/studio/app/**/*.{ts,tsx,css}\" \"apps/site/*.html\" \"packages/sdk/*.ts\" \"apps/cli/*.ts\" \"tests/*.{ts,mjs}\" \"scripts/*.mjs\"",
+    "lint": "tsc --noUnusedLocals",
+    "test:visual": "node tests/visual.ts",
+    "test:integration": "node tests/integration.ts",
+    "render:demo": "node tests/integration.ts",
+    "doctor": "node apps/cli/main.ts doctor",
+    "benchmark": "node tests/benchmark.ts",
+    "desktop": "cargo run --manifest-path apps/desktop/Cargo.toml",
+    "test:e2e": "node tests/browser.ts",
+    "checkpoint": "node scripts/recovery.mjs save",
+    "recover": "node scripts/recovery.mjs restore",
+    "checkpoints": "node scripts/recovery.mjs status",
+    "check": "node scripts/check.mjs",
+    "start": "next start apps/studio -H 127.0.0.1",
+    "smoke": "node scripts/smoke.mjs",
+    "watch:source": "node scripts/watch.mjs",
+    "test:parity": "node tests/parity.ts",
+    "test:core": "cargo fmt --check && cargo check --locked && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings",
+    "format:check": "prettier --check \"apps/studio/app/**/*.{ts,tsx,css}\" \"apps/site/*.html\" \"packages/sdk/*.ts\" \"apps/cli/*.ts\" \"tests/*.{ts,mjs}\" \"scripts/*.mjs\"",
+    "version:check": "node scripts/version.mjs",
+    "feature": "node scripts/solo.mjs feature",
+    "review": "node scripts/solo.mjs review"
+  },
+  "dependencies": {
+    "@morffxx/sdk": "0.1.0",
+    "next": "16.1.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sharp": "0.34.5",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "25.0.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "morffxx": "apps/cli/main.ts"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>morffxx — Image morphing for motion artists</title>
+  <style>
+    body {
+      margin: 0 auto;
+      padding: 4vw;
+      max-width: 1120px;
+      color: #f1f0ea;
+      background: #101115;
+      font: 18px/1.55 system-ui;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    b {
+      font: bold italic 2rem Arial;
+      letter-spacing: -0.08em;
+    }
+    small,
+    a {
+      color: #6debdc;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      letter-spacing: -0.07em;
+      line-height: 0.96;
+      margin: 9vh 0 2rem;
+    }
+    p {
+      max-width: 58ch;
+      color: #c1c2cc;
+    }
+    video {
+      width: 100%;
+      background: #17171e;
+      border-radius: 12px;
+      margin: 1rem 0;
+    }
+    footer {
+      border-top: 1px solid #444;
+      margin-top: 4rem;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+    html {
+      color-scheme: dark;
+    }
+    section {
+      border-top: 1px solid #393b45;
+      margin-top: 4rem;
+      padding-top: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 2rem;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      margin: 0.7em 0;
+    }
+    #hosting {
+      background: #191b22;
+      border: 1px solid #363a46;
+      padding: clamp(1rem, 4vw, 3rem);
+      border-radius: 16px;
+    }
+    .figure {
+      display: block;
+      font-size: clamp(3rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: #6debdc;
+    }
+    dl {
+      margin: 0;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+    dl div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid #393b45;
+      padding: 0.8rem 0;
+    }
+    dd {
+      margin: 0;
+      white-space: nowrap;
+    }
+    dl div:last-child {
+      color: #6debdc;
+      font-weight: bold;
+    }
+    select {
+      font: inherit;
+      background: #242834;
+      color: inherit;
+      padding: 0.5rem;
+      border: 1px solid #575d70;
+      border-radius: 6px;
+    }
+    label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    h3 {
+      margin-bottom: 0;
+    }
+    h3 + p {
+      margin-top: 0.4rem;
+    }
+  </style>
+  <header><b>morffxx</b><a href="#hosting">Hosting goal · $3,000 ↓</a></header>
+  <main>
+    <h1>Two stills.<br />One moving image.</h1>
+    <p>
+      Turn a pair of images into a repeatable transition. Shape the motion, save
+      the seed and render locally with no AI tokens.
+    </p>
+    <video
+      controls
+      playsinline
+      loop
+      muted
+      preload="metadata"
+      aria-label="Gravity well morph between two colorful wave landscapes"
+      src="gravity-well.mp4"
+    ></video>
+    <small>Gravity well / CPU render · Silent loop</small>
+    <h2>Make the motion yours</h2>
+    <p>
+      Explore six presets in Studio. Save a portable project, then reproduce it
+      with the command line or TypeScript SDK. Export a PNG frame or H.264
+      video.
+    </p>
+    <a href="gravity-well.mp4" download>Download the sample MP4 ↓</a>
+    <section id="hosting" aria-labelledby="goal">
+      <small>Proposed funding goal · USD</small>
+      <h2 id="goal">Six months of hosted morffxx</h2>
+      <div class="grid">
+        <div>
+          <strong class="figure">$3,000</strong>
+          <p>
+            Our target is $500 a month to run a small public beta of Studio, the
+            API and a shared render queue. Local rendering stays free.
+          </p>
+          <small>Planning stage · Contributions are closed</small>
+        </div>
+        <div>
+          <strong>Monthly budget estimate</strong>
+          <dl>
+            <div>
+              <dt>Studio, API and database</dt>
+              <dd>$120</dd>
+            </div>
+            <div>
+              <dt>Render workers and AI trials</dt>
+              <dd>$250</dd>
+            </div>
+            <div>
+              <dt>Media storage and delivery</dt>
+              <dd>$80</dd>
+            </div>
+            <div>
+              <dt>Backups and monitoring</dt>
+              <dd>$50</dd>
+            </div>
+            <div>
+              <dt>Monthly target</dt>
+              <dd>$500</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <p>
+        These are planning estimates. Before opening contributions, we’ll
+        benchmark real jobs, publish the expected capacity and revise the goal
+        against hosting quotes.
+      </p>
+    </section>
+    <section aria-labelledby="pricing">
+      <small>Proposed AI pricing · Interactive estimate</small>
+      <h2 id="pricing">See where each dollar goes</h2>
+      <div class="grid">
+        <div>
+          <p>
+            We plan to offer prepaid credits for optional AI analysis. Each
+            credit would cover one US cent of provider usage. A 5% service fee
+            on top would help maintain morffxx.
+          </p>
+          <p>
+            Provider token counts vary by model. Studio and the API would show a
+            credit estimate before each job, a spending limit and a low-balance
+            warning.
+          </p>
+        </div>
+        <div>
+          <label for="pack"
+            >Try a credit pack
+            <select id="pack">
+              <option value="500">500 credits</option>
+              <option value="1000" selected>1,000 credits</option>
+              <option value="2500">2,500 credits</option>
+              <option value="5000">5,000 credits</option>
+            </select></label
+          >
+          <dl aria-live="polite" aria-atomic="true">
+            <div>
+              <dt>AI usage allowance</dt>
+              <dd id="usage">$10.00</dd>
+            </div>
+            <div>
+              <dt>morffxx fee (5%)</dt>
+              <dd id="fee">$0.50</dd>
+            </div>
+            <div>
+              <dt>Estimated total before tax</dt>
+              <dd id="total">$10.50</dd>
+            </div>
+          </dl>
+          <p>
+            Preview only. No checkout or charges. Buying credits would be
+            separate from contributing to the hosting goal.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="nodes">
+      <small>Planned workflow · AI analysis and custom nodes</small>
+      <h2 id="nodes">Analyze once. Shape every frame.</h2>
+      <div class="grid">
+        <div>
+          <h3>Find the horizon</h3>
+          <p>
+            Ask a model to mark sky, ground and depth in both images. Inspect
+            the masks and correct the skyline before matching pixels.
+          </p>
+        </div>
+        <div>
+          <h3>Direct the motion</h3>
+          <p>
+            Feed the masks into a custom matching node. Keep the sky aligned
+            while a depth-driven wave moves nearby terrain farther than distant
+            hills.
+          </p>
+        </div>
+        <div>
+          <h3>Reuse the data</h3>
+          <p>
+            Save the approved maps with your project. Adjust the wave and render
+            new variations from Studio or a script without paying for the same
+            analysis again.
+          </p>
+        </div>
+      </div>
+    </section>
+    <script>
+      const element = (id) => document.getElementById(id);
+      const dollars = (cents) => "$" + (cents / 100).toFixed(2);
+      function quote() {
+        const credits = Number(element("pack").value);
+        const fee = Math.round((credits * 5) / 100);
+        element("usage").textContent = dollars(credits);
+        element("fee").textContent = dollars(fee);
+        element("total").textContent = dollars(credits + fee);
+      }
+      element("pack").addEventListener("change", quote);
+      quote();
+    </script>
+  </main>
+  <footer>
+    Studio installers and hosted editing are pending verification.<span
+      >morffxx · Apache-2.0 source</span
+    >
+  </footer>
+</html>

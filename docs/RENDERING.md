@@ -1,0 +1,5 @@
+# Frame behavior
+
+Sharp applies orientation, contains each image in the requested rectangle and pads with transparent black. Rendering uses encoded sRGB with premultiplied alpha weights and four neighboring samples per particle. Sparse coverage gets a time-dependent contribution from the unwarped pair. Color currently follows motion timing. PNG preserves alpha. MP4 composites against black and requires even edges.
+
+N=max(2,round(duration·fps)). Zero duration is rejected and one-frame requests expand to two. Evaluate i/(N−1) independently. The API streams raw frames to FFmpeg under backpressure and buffers the compressed result after ffprobe checks. A 600-second encoder timeout and 250 MB target cap apply. Preview resolution changes sampling and assignment. WebGPU can compute Mirror indices or render the isolated direct Whirlpool preview. The first intermediate GPU frame for each graph must agree with the CPU within two byte levels per channel. CPU fallback handles failures. All exports use the CPU.

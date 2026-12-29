@@ -1,0 +1,2396 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "morffxx",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000/api/v1"
+    }
+  ],
+  "paths": {
+    "/doctor": {
+      "post": {
+        "operationId": "doctor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/nodes": {
+      "get": {
+        "operationId": "nodes",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/presets": {
+      "get": {
+        "operationId": "presets",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/contract": {
+      "get": {
+        "operationId": "contract",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/edit": {
+      "post": {
+        "operationId": "edit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "graph": {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "ids": {
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                        }
+                      },
+                      "patch": {
+                        "type": "object",
+                        "properties": {
+                          "strength": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "rate": {
+                            "type": "number",
+                            "minimum": -12,
+                            "maximum": 12
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "parent": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "newGroup": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                      }
+                    },
+                    "required": [
+                      "graph",
+                      "ids"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "project": {
+                        "type": "object",
+                        "properties": {
+                          "format": {
+                            "type": "string",
+                            "const": "morffxx"
+                          },
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "format",
+                          "version",
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "outputFormat"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "ids": {
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                        }
+                      },
+                      "patch": {
+                        "type": "object",
+                        "properties": {
+                          "strength": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "rate": {
+                            "type": "number",
+                            "minimum": -12,
+                            "maximum": 12
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "parent": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "newGroup": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                      }
+                    },
+                    "required": [
+                      "project",
+                      "ids"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/normalize": {
+      "post": {
+        "operationId": "normalize",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "maxLength": 16000000,
+                    "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1024
+                  },
+                  "height": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1024
+                  }
+                },
+                "required": [
+                  "image",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/master": {
+      "post": {
+        "operationId": "master",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "const": "morffxx"
+                      },
+                      "version": {
+                        "type": "number",
+                        "const": 1
+                      },
+                      "graph": {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4096
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4096
+                      },
+                      "fps": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 120
+                      },
+                      "duration": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 60
+                      },
+                      "outputFormat": {
+                        "type": "string",
+                        "enum": [
+                          "MP4",
+                          "PNG"
+                        ]
+                      },
+                      "images": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string",
+                            "maxLength": 16000000,
+                            "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 16000000,
+                            "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "format",
+                      "version",
+                      "graph",
+                      "width",
+                      "height",
+                      "fps",
+                      "duration",
+                      "outputFormat"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "graph": {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4096
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4096
+                      },
+                      "fps": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 120
+                      },
+                      "duration": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 60
+                      },
+                      "outputFormat": {
+                        "type": "string",
+                        "enum": [
+                          "MP4",
+                          "PNG"
+                        ]
+                      },
+                      "images": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string",
+                            "maxLength": 16000000,
+                            "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 16000000,
+                            "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "graph",
+                      "width",
+                      "height",
+                      "fps",
+                      "duration",
+                      "images"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "number",
+                        "const": 1
+                      },
+                      "seed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "mapping": {
+                        "type": "string",
+                        "enum": [
+                          "Direct",
+                          "Permutation",
+                          "Luminance",
+                          "Radial",
+                          "Mirror"
+                        ]
+                      },
+                      "delay": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 0.9
+                      },
+                      "nodes": {
+                        "maxItems": 64,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Bloom",
+                                "Spiral",
+                                "Vortex",
+                                "Wave",
+                                "Scatter",
+                                "Whirlpool",
+                                "Group"
+                              ]
+                            },
+                            "parent": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "strength": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "rate": {
+                              "type": "number",
+                              "minimum": -12,
+                              "maximum": 12
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type",
+                            "parent",
+                            "enabled",
+                            "strength",
+                            "rate"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "seed",
+                      "mapping",
+                      "delay",
+                      "nodes"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/validate": {
+      "post": {
+        "operationId": "validate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "format": {
+                            "type": "string",
+                            "const": "morffxx"
+                          },
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "format",
+                          "version",
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "outputFormat"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "images"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/frame": {
+      "post": {
+        "operationId": "frame",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "format": {
+                            "type": "string",
+                            "const": "morffxx"
+                          },
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "format",
+                          "version",
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "outputFormat"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "images"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "images": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "maxLength": 16000000,
+                        "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 16000000,
+                        "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                      }
+                    ]
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/video": {
+      "post": {
+        "operationId": "video",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "format": {
+                            "type": "string",
+                            "const": "morffxx"
+                          },
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "format",
+                          "version",
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "outputFormat"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "graph": {
+                            "type": "object",
+                            "properties": {
+                              "version": {
+                                "type": "number",
+                                "const": 1
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4294967295
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "Direct",
+                                  "Permutation",
+                                  "Luminance",
+                                  "Radial",
+                                  "Mirror"
+                                ]
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 0.9
+                              },
+                              "nodes": {
+                                "maxItems": 64,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "Bloom",
+                                        "Spiral",
+                                        "Vortex",
+                                        "Wave",
+                                        "Scatter",
+                                        "Whirlpool",
+                                        "Group"
+                                      ]
+                                    },
+                                    "parent": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "enabled": {
+                                      "type": "boolean"
+                                    },
+                                    "strength": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "rate": {
+                                      "type": "number",
+                                      "minimum": -12,
+                                      "maximum": 12
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type",
+                                    "parent",
+                                    "enabled",
+                                    "strength",
+                                    "rate"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "version",
+                              "seed",
+                              "mapping",
+                              "delay",
+                              "nodes"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "width": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "height": {
+                            "type": "integer",
+                            "minimum": 2,
+                            "maximum": 4096
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 120
+                          },
+                          "duration": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 60
+                          },
+                          "outputFormat": {
+                            "type": "string",
+                            "enum": [
+                              "MP4",
+                              "PNG"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              },
+                              {
+                                "type": "string",
+                                "maxLength": 16000000,
+                                "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "graph",
+                          "width",
+                          "height",
+                          "fps",
+                          "duration",
+                          "images"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "version": {
+                            "type": "number",
+                            "const": 1
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "Direct",
+                              "Permutation",
+                              "Luminance",
+                              "Radial",
+                              "Mirror"
+                            ]
+                          },
+                          "delay": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "nodes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Bloom",
+                                    "Spiral",
+                                    "Vortex",
+                                    "Wave",
+                                    "Scatter",
+                                    "Whirlpool",
+                                    "Group"
+                                  ]
+                                },
+                                "parent": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "strength": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "rate": {
+                                  "type": "number",
+                                  "minimum": -12,
+                                  "maximum": 12
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "parent",
+                                "enabled",
+                                "strength",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "seed",
+                          "mapping",
+                          "delay",
+                          "nodes"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "images": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "maxLength": 16000000,
+                        "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 16000000,
+                        "pattern": "^data:image\\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    }
+  }
+}

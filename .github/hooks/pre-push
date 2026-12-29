@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "Direct main pushes are disabled here. Push a review branch and open a pull request." >&2
+      exit 1 ;;
+    refs/tags/v*)
+      tag=${remote_ref#refs/tags/}
+      commit=$(git rev-parse --verify "$local_sha^{commit}")
+      test "$local_ref" = "$remote_ref" &&
+        test "$commit" = "$(git rev-parse HEAD)" &&
+        test "$commit" = "$(git rev-parse refs/remotes/origin/main)" &&
+        test -z "$(git status --porcelain)" || {
+          echo "Release tags require a clean checkout of the fetched main tip." >&2
+          exit 1
+        }
+      node scripts/version.mjs "$tag" >&2
+      npm run check </dev/null >&2
+      test -z "$(git status --porcelain)" || exit 1 ;;
+  esac
+done

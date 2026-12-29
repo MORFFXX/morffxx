@@ -1,0 +1,14 @@
+{
+  "name": "@morffxx/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./commands": "./commands.ts",
+    "./node": "./node.ts"
+  },
+  "dependencies": {
+    "zod": "4.3.6",
+    "sharp": "0.34.5"
+  }
+}
