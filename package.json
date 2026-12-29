@@ -32,7 +32,9 @@
     "test:parity": "node tests/parity.ts",
     "test:core": "cargo fmt --check && cargo check --locked && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings",
     "format:check": "prettier --check \"apps/studio/app/**/*.{ts,tsx,css}\" \"apps/site/*.html\" \"packages/sdk/*.ts\" \"apps/cli/*.ts\" \"tests/*.{ts,mjs}\" \"scripts/*.mjs\"",
-    "version:check": "node scripts/version.mjs"
+    "version:check": "node scripts/version.mjs",
+    "feature": "node scripts/solo.mjs feature",
+    "review": "node scripts/solo.mjs review"
   },
   "dependencies": {
     "@morffxx/sdk": "0.1.0",

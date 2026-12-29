@@ -1,9 +1,12 @@
 name: verification
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_call:
+concurrency:
+  group: verification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:

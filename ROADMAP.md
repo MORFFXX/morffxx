@@ -23,3 +23,5 @@ The v1 Rust fixture now covers all five assignment arrays. Measure time and peak
 The showcase now previews funding and credit costs. Gate hosted AI on measured capacity, reviewed pricing and an authenticated usage ledger. Require portable masks and Core parity before offering custom AI-guided nodes.
 
 Release qualification now includes reusable CI, local pre-push checks and draft-only tag automation. Hosted enforcement, independent acceptance and signed installers remain open.
+
+Solo maintenance uses one PR and two automated checks with no external approval requirement. Verify hosted enforcement before enabling optional per-PR auto-merge. Release approval remains separate.

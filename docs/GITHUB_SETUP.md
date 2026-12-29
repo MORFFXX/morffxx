@@ -86,6 +86,8 @@ The SSH clone was found inside the working folder at morffxx/. Its cached main w
 
 ## Server enforcement checklist
 
-After the first review branch runs verification, configure an active main ruleset under Settings → Rules. Require pull requests, one independent approval, stale review dismissal, resolved conversations, an up-to-date branch and passing GitHub Actions checks named checks and headless. Block deletion and force pushes. Review bypass permissions. A sole maintainer needs another reviewer to satisfy this approval policy.
+For solo development, open the first PR and wait for both checks to appear. In Settings → Rules → Rulesets → New ruleset → Import a ruleset, select .github/rulesets/solo-main.json. Review the preview before saving. Confirm the target is main, enforcement is active, no bypass is granted, direct and force pushes and deletion are blocked, and both GitHub Actions jobs (checks and headless) are required. Require an up-to-date PR with resolved conversations and zero approvals. If an existing repository or organization policy requires approval, the imported ruleset cannot override it. Review overlapping policies with the owner.
+
+The JSON is a configuration template. Committing it does not activate server enforcement. If importing is unavailable, configure equivalent settings manually. After confirming the checks block merges, optionally enable Allow auto-merge under Settings → General → Pull Requests. Enable it on an individual PR only after reviewing the diff. This merges source when requirements pass. Publication and deployment stay manual.
 
 Protect v* tags separately. Restrict creation to release maintainers and prevent updates and deletion. Limit release permissions and require the evidence in RELEASE_PROCESS.md. Check enforcement with a disposable failing PR before treating it as active. Workflow files and local hooks alone cannot enable these server settings.

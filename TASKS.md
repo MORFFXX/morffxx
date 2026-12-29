@@ -48,3 +48,6 @@
 
 - [x] Add formatting, version and headless smoke to the local check. Reuse verification for draft candidates and test the local main push guard.
 - [ ] Confirm GitHub Actions on the review branch, configure main and tag rules and prove a failing PR cannot merge. Verify release audits online.
+
+- [x] Provide solo feature and review commands, a zero-approval ruleset template and local policy tests.
+- [ ] Import and verify the solo ruleset on GitHub. Check automatic cancellation of superseded PR runs and the protected merge path.

@@ -49,3 +49,7 @@ The static showcase now presents a proposed $3,000 hosting target and four inter
 ## December 29 · repository controls
 
 The nested Git clone now resolves its own SDK from a local copy of existing dependencies. Its typecheck and CLI/SDK H.264 smoke passed. Local tests cover rejected version labels and direct main pushes. Workflows parsed as YAML. GitHub DNS remained unavailable, so branch protections, remote history, hosted CI, release audits and draft creation are unverified. No deployment or live release occurred.
+
+## Solo workflow · December 29
+
+The clone now records origin/review/studio-0.1.0 at 9b9a016. The latest live state could not be fetched through this shell. The solo commands have simulated tests for rejected targets, dirty trees, failed checks, changing references and explicit commit-only pushes. A local Git dry run accepted the commit refspec. The server ruleset is an import template. Live PR creation, Actions, auto-merge and protected branch enforcement still need GitHub access.

@@ -27,3 +27,5 @@ All five existing mappings now have exact array comparisons. The cross-interface
 The static credit calculator estimates pack prices only. It is separate from Studio’s manual totals. AI segmentation, mask-driven custom nodes, prepaid accounts and purchases remain proposals across all interfaces.
 
 Release verification reuses CPU parity and isolated headless smoke. The policy changes introduce no new creative behavior. Automated checks still exclude interactive Desktop, live Web, physical GPU, WASM and MCP.
+
+The solo review command runs the existing shared parity gate before pushing. No new render capability or platform coverage is implied.

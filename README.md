@@ -6,6 +6,12 @@ A local mathematical image morphing workbench. Import two images, assign pixels,
 
 Rows show Golden bloom, Spiral atlas, Gravity well, Harmonic resonance, Entropy and Chromatic drift. [Watch the rendered Gravity well clip](docs/gravity-well.mp4).
 
+## Solo development
+
+From the Git clone, start a task with `npm run feature -- liquid-motion`. This fetches main and creates a fresh feature branch. Review and commit the intended files, then run `npm run review`. It checks the committed tree, runs the full local suite, rechecks main, pushes just the tested branch and opens GitHub comparison on macOS. Click Create pull request or use the existing PR. No GitHub CLI required. See [one-time GitHub rules](docs/GITHUB_SETUP.md#server-enforcement-checklist).
+
+If main advances, inspect the new commits and merge origin/main into your feature branch before retrying. Finish the initial review branch before starting features from main. For local verification without a push, run `npm run check`.
+
 ## Local preview on Node 24
 
 Public web release is on hold pending the [framework security update](SECURITY.md). For a command-line and SDK trial in a fresh copy, install FFmpeg with libx264 and ffprobe, then run
