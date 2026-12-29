@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env*
+!.env.example
+target/
+out/
+*.tsbuildinfo
+
+.recovery/
+apps/studio/next-env.d.ts
+.DS_Store

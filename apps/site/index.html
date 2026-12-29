@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>morffxx — Image morphing for motion artists</title>
+  <style>
+    body {
+      margin: 0 auto;
+      padding: 4vw;
+      max-width: 1120px;
+      color: #f1f0ea;
+      background: #101115;
+      font: 18px/1.55 system-ui;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    b {
+      font: bold italic 2rem Arial;
+      letter-spacing: -0.08em;
+    }
+    small,
+    a {
+      color: #6debdc;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      letter-spacing: -0.07em;
+      line-height: 0.96;
+      margin: 9vh 0 2rem;
+    }
+    p {
+      max-width: 58ch;
+      color: #c1c2cc;
+    }
+    video {
+      width: 100%;
+      background: #17171e;
+      border-radius: 12px;
+      margin: 1rem 0;
+    }
+    footer {
+      border-top: 1px solid #444;
+      margin-top: 4rem;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+  </style>
+  <header>
+    <b>morffxx</b><small>Open source · Development preview</small>
+  </header>
+  <main>
+    <h1>Two stills.<br />One moving image.</h1>
+    <p>
+      Turn a pair of images into a repeatable transition. Shape the motion, save
+      the seed and render locally with no AI tokens.
+    </p>
+    <video
+      controls
+      playsinline
+      loop
+      muted
+      preload="metadata"
+      aria-label="Gravity well morph between two colorful wave landscapes"
+      src="gravity-well.mp4"
+    ></video>
+    <small>Gravity well / CPU render · Silent loop</small>
+    <h2>Make the motion yours</h2>
+    <p>
+      Explore six presets in Studio. Save a portable project, then reproduce it
+      with the command line or TypeScript SDK. Export a PNG frame or H.264
+      video.
+    </p>
+    <a href="gravity-well.mp4" download>Download the sample MP4 ↓</a>
+  </main>
+  <footer>
+    Studio installers and hosted editing are pending verification.<span
+      >morffxx · Apache-2.0 source</span
+    >
+  </footer>
+</html>

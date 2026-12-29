@@ -1,0 +1,25 @@
+{
+  "format": "morffxx",
+  "version": 1,
+  "graph": {
+    "version": 1,
+    "seed": 161803,
+    "mapping": "Direct",
+    "delay": 0.045,
+    "nodes": [
+      {
+        "id": "a",
+        "type": "Whirlpool",
+        "parent": null,
+        "enabled": true,
+        "strength": 0.94,
+        "rate": 8
+      }
+    ]
+  },
+  "width": 480,
+  "height": 270,
+  "fps": 24,
+  "duration": 2,
+  "outputFormat": "MP4"
+}
